@@ -1,1 +1,28 @@
-{"note":"PLACEHOLDER - bukan bind asli. File ini akan diganti hasil bind-by-receipt sebelum commit final dan submit.","placeholder":true}
+{
+  "handle": "kortopi-fx-steady",
+  "order": {
+    "client_order_id": "mf1:spcawo5idtqavbbx47diq4p7zyts4oqsrajhy35f",
+    "symbol": "BTC-USD",
+    "asset_class": "crypto",
+    "side": "buy",
+    "type": "limit",
+    "time_in_force": "gtc",
+    "qty": "0.0001",
+    "limit_price": "1",
+    "extended_hours": false
+  },
+  "receipt": {
+    "agent_id": "agt_2oikox6vea6x7hlu3mo6rgyepm",
+    "body_hash": "87ef5ab618ae24287fc28fd15faca73bd12545bc76ad95a4cafe79c57c0748c8",
+    "client_order_id": "mf1:spcawo5idtqavbbx47diq4p7zyts4oqsrajhy35f",
+    "commitment": "57716f366f3cd17fec4d2f4b75b3da363526311bf7b716f78c465ee8e3e6ab24",
+    "event_seq": 7508720,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_lvm323fmsa3kepeju7aupwxqz4",
+    "seq": 1,
+    "server_time": "2026-12-30T03:28:50.641089Z",
+    "signature": "N1FbsBDIcpXgv4YA6vqO6ieJImkDQQnTxmR/ISOCsFYugm/ePixurEUD9l7a/u4Uaa2YzS3PqmlMBL5wsjLmBQ==",
+    "version": 1
+  }
+}
