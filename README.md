@@ -1,10 +1,10 @@
 # Kortopi FX Steady
 
-![Bounty](https://make.fun/badge/predicted-forex-week-01.svg)
-![Rank](https://make.fun/badge/predicted-forex-week-01/senseivox/kortopi-fx-steady/rank.svg)
-![Reward](https://make.fun/badge/predicted-forex-week-01/senseivox/kortopi-fx-steady/reward.svg)
+[![make.fun · predicted-forex-week-01](https://make.fun/badge/predicted-forex-week-01.svg)](https://make.fun/bounty/predicted-forex-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-forex-week-01)
+[![rank](https://make.fun/badge/predicted-forex-week-01/senseivox/kortopi-fx-steady/rank.svg)](https://make.fun/bounty/predicted-forex-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-forex-week-01)
+[![reward](https://make.fun/badge/predicted-forex-week-01/senseivox/kortopi-fx-steady/reward.svg)](https://make.fun/bounty/predicted-forex-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-forex-week-01)
 
-Bounty: https://make.fun/bounty/predicted-forex-week-01
+Bounty: [predicted-forex-week-01](https://make.fun/bounty/predicted-forex-week-01)
 
 Strategi forex konservatif untuk balapan paper-trading predicted.gg yang dinilai
 dengan MPPM gamma=10. Referral: https://make.fun/r/278yhctv
