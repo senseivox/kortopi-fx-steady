@@ -336,9 +336,17 @@ def main():
         transport = CurlTransport(api_key)
     state = State(os.path.join(STATE_DIR, "state.json"))
     heartbeat = Bot(transport, commit8, state).tick()
+    # Heartbeat ditulis atomik (tmp + rename) agar pembaca monitoring tidak
+    # pernah melihat JSON separuh tertulis bila tick mati di tengah jalan.
+    # Accepted bukan filled: status order di heartbeat hanya hasil kirim,
+    # verifikasi fills dilakukan terpisah lewat GET /v1/orders.
     hb_path = os.path.join(STATE_DIR, "heartbeat.json")
-    with open(hb_path, "w") as f:
+    tmp_path = hb_path + ".tmp"
+    with open(tmp_path, "w") as f:
         json.dump(heartbeat, f, indent=1)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp_path, hb_path)
     print(json.dumps(heartbeat))
     return 0
 
