@@ -244,7 +244,10 @@ class Bot:
         positions = {}
         for p in pos_resp.get("items", pos_resp.get("positions", [])):
             if p.get("symbol") in PAIRS:
-                positions[p["symbol"]] = fnum(p.get("market_value")) * (1 if fnum(p.get("qty")) >= 0 else -1)
+                # market_value venue SUDAH bertanda (negatif untuk short).
+                # Jangan dikali tanda qty lagi: itu membalik short jadi long
+                # semu dan bot menjual tiap tick (insiden USD-JPY 7,1x equity).
+                positions[p["symbol"]] = fnum(p.get("market_value"))
                 heartbeat["positions"][p["symbol"]] = {"qty": p.get("qty"),
                                                        "market_value": p.get("market_value")}
 
@@ -269,6 +272,29 @@ class Bot:
                         heartbeat.setdefault("dust", []).append(symbol)  # skip dust
             heartbeat["orders"] = self.results
             heartbeat["note"] = "flatten"
+            return heartbeat
+
+        # Guard exposure keras: gross di atas cap -> hanya order pengurang
+        # posisi menuju gross <= GROSS_CAP, tanpa entry/rebalance lain tick ini.
+        gross = sum(abs(v) for v in positions.values())
+        heartbeat["gross"] = gross
+        if gross > GROSS_CAP * equity:
+            excess = gross - GROSS_CAP * equity
+            for symbol, value in sorted(positions.items(), key=lambda kv: -abs(kv[1])):
+                if excess <= 0 or abs(value) < 1:
+                    continue
+                reduce_by = min(abs(value), excess, ORDER_CAP * equity)
+                side = "sell" if value > 0 else "buy"
+                st, resp = self.place(symbol, side, notional=reduce_by,
+                                      inst=instruments.get(symbol, {}))
+                if st >= 400:
+                    err = self.handle_error(symbol, side, resp, today)
+                    if err in ("session_closed", "insufficient_buying_power"):
+                        break
+                else:
+                    excess -= reduce_by
+            heartbeat["orders"] = self.results
+            heartbeat["note"] = "exposure_guard_reduce"
             return heartbeat
 
         # Half-lock sekali per hari bila untung harian melewati ambang.
@@ -301,6 +327,10 @@ class Bot:
             if abs(delta) <= REBALANCE_BAND * equity:
                 continue
             delta = math.copysign(min(abs(delta), ORDER_CAP * equity), delta)
+            # Guard keras: order tidak boleh menaikkan gross melewati cap.
+            if abs(current + delta) > abs(current) and \
+                    gross - abs(current) + abs(current + delta) > GROSS_CAP * equity:
+                continue
             side = "buy" if delta > 0 else "sell"
             if side == "buy" and symbol in blocked:
                 continue
